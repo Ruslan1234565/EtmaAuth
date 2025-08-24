@@ -15,13 +15,17 @@ export default async function Footer() {
       headers: {
         'Content-Type': 'application/json',
       },
+      cache: 'no-store'
     });
 
     if (response.ok) {
-      footer = await response.json();
+      const data = await response.json();
+      if (data && Array.isArray(data)) {
+        footer = data;
+      }
     }
   } catch (error) {
-    console.error('Failed to fetch footer data:', error);
+    console.error('Failed to fetch footer data:', error || 'Unknown error');
   }
 
   return (
@@ -47,7 +51,7 @@ export default async function Footer() {
               <div className="flex">
                 <Input
                   placeholder="LYMA newsletter"
-                  className="border border-white bg-transparent rounded-none text-[12px] py-12px] min-w-[231px]"
+                  className="border border-white bg-transparent rounded-none text-[12px] py-[12px] min-w-[231px]"
                 />
                 <Button className="rounded-none bg-white text-[#7e7e7e] hover:bg-white hover:shadow-md hover:shadow-white/50 cursor-pointer">
                   SIGN UP

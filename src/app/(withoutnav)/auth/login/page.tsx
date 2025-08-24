@@ -21,6 +21,26 @@ import { FaGithub, FaGoogle } from "react-icons/fa";
 
 export default function SignIn() {
 
+  const handleGoogleSignIn = async () => {
+    try {
+      console.log("Attempting Google sign in...");
+      const result = await signIn("google", { callbackUrl: "/" });
+      console.log("Google sign in result:", result);
+    } catch (error) {
+      console.error("Google sign in error:", error);
+    }
+  };
+
+  const handleGithubSignIn = async () => {
+    try {
+      console.log("Attempting GitHub sign in...");
+      const result = await signIn("github", { callbackUrl: "/" });
+      console.log("GitHub sign in result:", result);
+    } catch (error) {
+      console.error("GitHub sign in error:", error);
+    }
+  };
+
   return (
     <div className="flex h-screen">
       <div className="w-1/2 flex items-center justify-center">
@@ -33,13 +53,15 @@ export default function SignIn() {
                 <div className="flex flex-col items-center space-y-4 mt-5">
                   <div className="flex w-full space-x-4">
                     <Button
-                      // onClick={() => signIn("google", { callbackUrl: "/" })}
+                      type="button"
+                      onClick={handleGoogleSignIn}
                       className="flex items-center justify-center w-1/2 border bg-transparent text-black font-semibold hover:text-white cursor-pointer"
                     >
                       <FaGoogle /> Google
                     </Button>
                     <Button
-                      onClick={() => signIn("github", { callbackUrl: "/" })}
+                      type="button"
+                      onClick={handleGithubSignIn}
                       className="flex items-center justify-center w-1/2 border bg-transparent text-black font-semibold hover:text-white cursor-pointer"
                     >
                       <FaGithub /> GitHub
@@ -59,11 +81,11 @@ export default function SignIn() {
               <div className="grid w-full items-center gap-4">
                 <div className="flex flex-col space-y-1.5">
                   <Label htmlFor="email">Email</Label>
-                  <Input placeholder="example@gmail.com" />
+                  <Input id="email" name="email" placeholder="example@gmail.com" />
                 </div>
                 <div className="flex flex-col space-y-1.5">
                   <Label htmlFor="password">Password</Label>
-                  <Input type="password" placeholder="**********" />
+                  <Input id="password" name="password" type="password" placeholder="**********" />
                 </div>
               </div>
             </CardContent>
